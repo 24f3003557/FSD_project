@@ -13,11 +13,17 @@ const allowedOrigins = (process.env.CLIENT_ORIGIN || "http://localhost:5173")
   .split(",")
   .map((origin) => origin.trim());
 
+const isCodespacesOrigin = (origin) =>
+  /^https:\/\/[^/]+\.app\.github\.dev$/.test(origin) ||
+  /^https:\/\/[^/]+\.githubpreview\.dev$/.test(origin);
+
 app.disable("x-powered-by");
 app.use(helmet());
 app.use(cors({
   origin(origin, callback) {
-    if (!origin || allowedOrigins.includes(origin)) return callback(null, true);
+    if (!origin || allowedOrigins.includes(origin) || isCodespacesOrigin(origin)) {
+      return callback(null, true);
+    }
     callback(new Error("Origin is not allowed by CORS"));
   }
 }));
