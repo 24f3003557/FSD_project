@@ -93,8 +93,8 @@ export default function DiscoverPage() {
   return (
     <>
       <section className="relative overflow-hidden rounded-[2rem] bg-forest px-7 py-10 text-white sm:px-12 sm:py-14 lg:px-16">
-        <div className="absolute -right-16 -top-28 h-80 w-80 rounded-full border-[50px] border-white/5" />
-        <div className="absolute -bottom-24 right-1/4 h-56 w-56 rounded-full bg-lime" />
+        <div className="pointer-events-none absolute -right-16 -top-28 z-0 h-80 w-80 rounded-full border-[50px] border-white/5" />
+        <div className="pointer-events-none absolute -bottom-32 -left-20 z-0 h-56 w-56 rounded-full bg-lime/90" />
         <div className="relative z-10 grid items-center gap-10 lg:grid-cols-[1.05fr_.95fr]">
           <div>
           <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1.5 text-xs font-semibold text-lime">
@@ -127,11 +127,17 @@ export default function DiscoverPage() {
             </div>
           </div>
         </div>
-        <div className="relative z-10 mt-10 grid max-w-lg grid-cols-3 gap-3 border-t border-white/20 pt-5 text-center lg:absolute lg:bottom-7 lg:right-10 lg:mt-0 lg:w-[330px] lg:border-0 lg:pt-0">
-          {[["students", "Students"], ["gigs", "Gigs posted"], ["swap", "Skill swaps"]].map(([key, label]) =>
-            <div className="relative z-[1] rounded-2xl border border-white/10 bg-white/10 p-3" key={key}>
-              <span className="block text-lg font-bold text-lime">{key === "swap" ? "One-for-one" : key === "students" ? stats.students : stats.gigs}</span>
-              <span className="text-[11px] text-white/75">{label}</span>
+        <div className="relative z-10 mt-10 grid grid-cols-1 gap-3 border-t border-white/20 pt-5 text-center sm:grid-cols-3">
+          {[["students", "Student accounts"], ["gigs", "Active gigs"], ["swap", "Skill swaps"]].map(([key, label]) =>
+            <div className="relative z-[1] min-w-0 rounded-2xl border border-white/10 bg-white/10 p-3" key={key}>
+              <span className="block whitespace-nowrap text-lg font-bold text-lime">
+                {key === "swap"
+                  ? "1:1 swaps"
+                  : key === "students"
+                    ? (stats.students > 0 ? stats.students : "Student-only")
+                    : (stats.gigs > 0 ? stats.gigs : "Free to join")}
+              </span>
+              <span className="block text-[11px] text-white/75">{label}</span>
             </div>)}
         </div>
       </section>
