@@ -58,8 +58,8 @@ export default function LoginPage() {
             <label className="label">Full name<input className="field mt-1.5" name="name" autoComplete="name" value={form.name} onChange={change} required minLength={2} maxLength={60} /></label>
             <label className="label">I’m joining as
               <select className="field mt-1.5" name="role" value={form.role} onChange={change}>
-                <option value="student">Student — I’m looking for help</option>
-                <option value="freelancer">Freelancer — I offer services</option>
+                <option value="student">I wanna hire (client)</option>
+                <option value="freelancer">I wanna freelance (student)</option>
               </select>
             </label>
             <label className="label">College name <span className="font-normal text-muted">(optional)</span><input className="field mt-1.5" name="collegeName" value={form.collegeName} onChange={change} maxLength={100} /></label>
