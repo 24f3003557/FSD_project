@@ -183,6 +183,10 @@ The repo includes a Render Blueprint (`render.yaml`) for the API and a Vercel co
 
 **Live production URL:** not available yet. No hosting account, Git provider authorization, or MongoDB Atlas credentials were supplied in this workspace, so deployment cannot be completed or truthfully linked from here. Do not put credentials in the repository; provide/configure them through the hosting dashboards to publish.
 
+## Demo data
+
+With `MONGODB_URI` set, run `npm run seed` from the repository root. The script is idempotent and adds eight demo students plus five demo gigs. Demo accounts use the password `Demo@123`; account emails are generated from each student's name, for example `aarav.sharma@demo.campusgigs`.
+
 ## Course demo and viva
 
 - [Demo script](docs/DEMO_SCRIPT.md)
