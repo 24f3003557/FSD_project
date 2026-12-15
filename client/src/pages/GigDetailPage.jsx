@@ -34,7 +34,7 @@ export default function GigDetailPage() {
           {gig.status === "active" ? <button className="button-primary w-full justify-center" onClick={() => {
             if (!user) navigate("/login");
             else navigate("/", { state: { requestGigId: gig._id } });
-          }}>Request this gig <span>↗</span></button> : <p className="rounded-xl bg-paper p-3 text-center text-sm font-semibold text-muted">This gig is currently paused.</p>}
+          }}>Request this gig <span>→</span></button> : <p className="rounded-xl bg-paper p-3 text-center text-sm font-semibold text-muted">This gig is currently paused.</p>}  
         </aside>
       </div>
     </article>

@@ -57,7 +57,7 @@ export default function ProfilePage() {
           <label className="label">Portfolio links <span className="font-normal text-muted">(one URL per line)</span><textarea className="field mt-1.5 min-h-24 resize-y" value={form.linksText} onChange={(event) => setForm({ ...form, linksText: event.target.value })} placeholder="https://…" /></label>
           {message && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm text-emerald-800">{message}</p>}
           {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-          <button className="button-primary">Save profile <span>↗</span></button>
+          <button className="button-primary">Save profile <span>→</span></button>
         </form>
         <aside className="space-y-4">
           <div className="rounded-3xl bg-forest p-6 text-white">

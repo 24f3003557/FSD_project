@@ -1,4 +1,5 @@
 import Gig from "../models/Gig.js";
+import User from "../models/User.js";
 import { AppError, asyncHandler } from "../utils/errors.js";
 import { validate } from "../utils/validate.js";
 import { gigSchema } from "../validators/schemas.js";
@@ -6,6 +7,14 @@ import { gigSchema } from "../validators/schemas.js";
 function getGigData(body) {
   return validate(gigSchema, body);
 }
+
+export const getMarketplaceStats = asyncHandler(async (_req, res) => {
+  const [students, gigs] = await Promise.all([
+    User.countDocuments({ role: { $in: ["student", "freelancer"] } }),
+    Gig.countDocuments({ status: "active" })
+  ]);
+  res.json({ students, gigs });
+});
 
 export const listGigs = asyncHandler(async (req, res) => {
   const {

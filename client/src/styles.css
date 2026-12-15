@@ -16,6 +16,15 @@ body { margin: 0; min-width: 320px; min-height: 100vh; }
 button, input, textarea, select { font: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: not-allowed; opacity: .6; }
+::placeholder { color: #737f79; opacity: 1; }
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(216, 243, 106, .95);
+  outline-offset: 2px;
+}
 
 @layer components {
   .button-primary {

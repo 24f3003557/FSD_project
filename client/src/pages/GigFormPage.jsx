@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
 import api, { getErrorMessage } from "../api/client.js";
+import { useToast } from "../context/ToastContext.jsx";
 
 const initialForm = {
   title: "", description: "", category: "Tutoring", tagsText: "",
@@ -10,6 +11,7 @@ const initialForm = {
 export default function GigFormPage() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { notify } = useToast();
   const [form, setForm] = useState(initialForm);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -46,9 +48,12 @@ export default function GigFormPage() {
     try {
       if (id) await api.patch(`/gigs/${id}`, body);
       else await api.post("/gigs", body);
+      notify(id ? "Gig updated successfully." : "Gig published successfully.");
       navigate("/dashboard");
     } catch (requestError) {
-      setError(getErrorMessage(requestError));
+      const message = getErrorMessage(requestError);
+      setError(message);
+      notify(message, "error");
     } finally {
       setBusy(false);
     }
@@ -73,7 +78,7 @@ export default function GigFormPage() {
         {form.transactionMode !== "paid" && <label className="label">What skill would you like in exchange?<textarea className="field mt-1.5 min-h-24 resize-y" name="swapDescription" value={form.swapDescription} onChange={update} required maxLength={500} placeholder="For example: calculus tutoring in exchange for poster design" /></label>}
         {id && <label className="label">Listing status<select className="field mt-1.5" name="status" value={form.status} onChange={update}><option value="active">Active</option><option value="paused">Paused</option></select></label>}
         {error && <p role="alert" className="rounded-xl bg-red-50 p-3 text-sm text-red-700">{error}</p>}
-        <div className="flex flex-wrap gap-3 border-t border-line pt-5"><button className="button-primary" disabled={busy}>{busy ? "Saving…" : id ? "Save changes" : "Publish gig"} <span>↗</span></button><Link className="button-secondary" to="/dashboard">Cancel</Link></div>
+        <div className="flex flex-wrap gap-3 border-t border-line pt-5"><button className="button-primary" disabled={busy}>{busy ? "Saving…" : id ? "Save changes" : "Publish gig"} <span>→</span></button><Link className="button-secondary" to="/dashboard">Cancel</Link></div>
       </form>
     </div>
   );

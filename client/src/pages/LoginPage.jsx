@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, Navigate, useNavigate, useSearchParams } from "react-router-dom";
 import { getErrorMessage } from "../api/client.js";
 import { useAuth } from "../context/AuthContext.jsx";
+import { useToast } from "../context/ToastContext.jsx";
 
 export default function LoginPage() {
   const { user, login, register } = useAuth();
@@ -11,6 +12,7 @@ export default function LoginPage() {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   const navigate = useNavigate();
+  const { notify } = useToast();
 
   if (user) return <Navigate to="/dashboard" replace />;
   function change(event) {
@@ -24,9 +26,12 @@ export default function LoginPage() {
       const { name, email, password, role, collegeName } = form;
       if (creating) await register({ name, email, password, role, collegeName });
       else await login({ email, password });
+      notify(creating ? "Your account is ready." : "Welcome back.");
       navigate("/dashboard");
     } catch (requestError) {
-      setError(getErrorMessage(requestError));
+      const message = getErrorMessage(requestError);
+      setError(message);
+      notify(message, "error");
     } finally {
       setBusy(false);
     }
@@ -62,7 +67,7 @@ export default function LoginPage() {
           <label className="label">Email<input className="field mt-1.5" name="email" type="email" autoComplete="email" value={form.email} onChange={change} required maxLength={254} /></label>
           <label className="label">Password<input className="field mt-1.5" name="password" type="password" autoComplete={creating ? "new-password" : "current-password"} value={form.password} onChange={change} required minLength={8} maxLength={72} /></label>
           {error && <p role="alert" className="rounded-xl bg-red-50 px-4 py-3 text-sm text-red-700">{error}</p>}
-          <button className="button-primary w-full justify-center !py-3" disabled={busy}>{busy ? "One moment…" : creating ? "Create account" : "Log in"} <span aria-hidden="true">↗</span></button>
+          <button className="button-primary w-full justify-center !py-3" disabled={busy}>{busy ? "One moment…" : creating ? "Create account" : "Log in"} <span aria-hidden="true">→</span></button>
         </form>
         <p className="mt-6 text-center text-sm text-muted">
           {creating ? "Already have an account?" : "New around here?"}{" "}
