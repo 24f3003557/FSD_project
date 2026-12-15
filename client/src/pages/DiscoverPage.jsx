@@ -24,7 +24,6 @@ export default function DiscoverPage() {
   const [slowLoading, setSlowLoading] = useState(false);
   const [moreFilters, setMoreFilters] = useState(false);
   const [heroSearch, setHeroSearch] = useState("");
-  const [stats, setStats] = useState({ students: 0, gigs: 0 });
 
   async function loadGigs() {
     setLoading(true);
@@ -50,12 +49,6 @@ export default function DiscoverPage() {
     }
   }
   useEffect(() => { loadGigs(); }, [filters.q, filters.category, filters.mode, filters.minPrice, filters.maxPrice, filters.deliveryDays]);
-
-  useEffect(() => {
-    api.get("/gigs/stats")
-      .then(({ data }) => setStats(data))
-      .catch(() => {});
-  }, []);
 
   useEffect(() => {
     const requestGigId = location.state?.requestGigId;
@@ -126,19 +119,6 @@ export default function DiscoverPage() {
               ))}
             </div>
           </div>
-        </div>
-        <div className="relative z-10 mt-10 grid grid-cols-1 gap-3 border-t border-white/20 pt-5 text-center sm:grid-cols-3">
-          {[["students", "Student accounts"], ["gigs", "Active gigs"], ["swap", "Skill swaps"]].map(([key, label]) =>
-            <div className="relative z-[1] min-w-0 rounded-2xl border border-white/10 bg-white/10 p-3" key={key}>
-              <span className="block whitespace-nowrap text-lg font-bold text-lime">
-                {key === "swap"
-                  ? "1:1 swaps"
-                  : key === "students"
-                    ? (stats.students > 0 ? stats.students : "Student-only")
-                    : (stats.gigs > 0 ? stats.gigs : "Free to join")}
-              </span>
-              <span className="block text-[11px] text-white/75">{label}</span>
-            </div>)}
         </div>
       </section>
 
