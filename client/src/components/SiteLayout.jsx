@@ -49,9 +49,9 @@ export default function SiteLayout() {
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 text-sm text-muted">
           <p>Made for campus. Built for student talent.</p>
           <nav className="flex gap-5" aria-label="Footer">
-            <a className="hover:text-forest" href="#how-it-works">About</a>
-            <a className="hover:text-forest" href="mailto:hello@campusgigs.local">Contact</a>
-            <a className="hover:text-forest" href="https://github.com/24f3003557/FSD_project" target="_blank" rel="noreferrer">GitHub</a>
+            <a className="hover:text-forest" href="/#about">About</a>
+            <a className="hover:text-forest" href="/#contact">Contact</a>
+            <a className="hover:text-forest" href="https://github.com/24f3003557" target="_blank" rel="noreferrer">GitHub</a>
           </nav>
         </div>
       </footer>

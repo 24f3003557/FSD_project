@@ -196,6 +196,40 @@ export default function DiscoverPage() {
         </div>
       </section>
 
+      <section id="about" className="scroll-mt-24 mt-14 grid gap-8 rounded-[2rem] bg-forest px-6 py-9 text-white sm:px-10 md:grid-cols-[.8fr_1.2fr]">
+        <div>
+          <p className="eyebrow !text-lime">About CampusGigs</p>
+          <h2 className="mt-3 text-3xl font-bold tracking-tight">Built for talent that lives around you.</h2>
+        </div>
+        <div className="text-sm leading-7 text-white/75">
+          <p>CampusGigs is a student-focused marketplace for sharing skills, finding affordable help, and building experience within a campus community.</p>
+          <p className="mt-3">From tutoring and design to coding and writing, students can post gigs, send requests, exchange skills, and keep all their work organised from a single dashboard.</p>
+        </div>
+      </section>
+
+      <section id="contact" className="scroll-mt-24 mt-14 rounded-[2rem] border border-line bg-white px-6 py-9 sm:px-10">
+        <p className="eyebrow">Contact</p>
+        <h2 className="mt-2 text-3xl font-bold tracking-tight">Let&apos;s connect</h2>
+        <div className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <a className="rounded-2xl bg-paper p-5 transition hover:ring-2 hover:ring-forest/20" href="mailto:sudeepb46@gmail.com">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted">Email</p>
+            <p className="mt-2 font-bold text-forest">sudeepb46@gmail.com</p>
+          </a>
+          <a className="rounded-2xl bg-paper p-5 transition hover:ring-2 hover:ring-forest/20" href="tel:+919980348052">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted">Phone</p>
+            <p className="mt-2 font-bold text-forest">+91 9980348052</p>
+          </a>
+          <a className="rounded-2xl bg-paper p-5 transition hover:ring-2 hover:ring-forest/20" href="https://github.com/24f3003557" target="_blank" rel="noreferrer">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted">GitHub</p>
+            <p className="mt-2 font-bold text-forest">24f3003557</p>
+          </a>
+          <a className="rounded-2xl bg-paper p-5 transition hover:ring-2 hover:ring-forest/20" href="https://www.linkedin.com/in/sudeep-suresh-biradar-74789233b/" target="_blank" rel="noreferrer">
+            <p className="text-xs font-bold uppercase tracking-wider text-muted">LinkedIn</p>
+            <p className="mt-2 font-bold text-forest">Sudeep Suresh Biradar</p>
+          </a>
+        </div>
+      </section>
+
       {orderGig && <div className="fixed inset-0 z-50 grid place-items-center bg-ink/50 p-4" role="presentation" onMouseDown={(event) => event.target === event.currentTarget && setOrderGig(null)}>
         <form onSubmit={placeOrder} className="w-full max-w-lg rounded-3xl bg-white p-6 shadow-soft sm:p-8">
           <div className="flex items-start justify-between gap-3"><div><p className="eyebrow">New request</p><h2 className="mt-2 text-2xl font-bold">{orderGig.title}</h2></div><button type="button" className="text-2xl text-muted" aria-label="Close" onClick={() => setOrderGig(null)}>×</button></div>
